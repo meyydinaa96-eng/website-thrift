@@ -1,13 +1,36 @@
-const http = require('http');
+
+const express = require('express');
 const fs = require('fs');
 const path = require('path');
-const url = require('url');
 
-const PORT = 3000;
-const DB_FILE = path.join(__dirname, 'data.json');
+const app = express();
+const PORT = process.env.PORT || 3000;
+
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
-// Sample initial data if DB file doesn't exist
+// Vercel menggunakan penyimpanan sementara.
+// Untuk lokal, tetap menggunakan data.json di folder project.
+const DB_FILE = process.env.VERCEL
+  ? '/tmp/second-thrift-data.json'
+  : path.join(__dirname, 'data.json');
+
+app.use(express.json({ limit: '2mb' }));
+app.use(express.urlencoded({ extended: true }));
+
+// CORS
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
+
+// Data produk awal
 const initialProducts = [
   {
     id: 1,
@@ -76,7 +99,7 @@ const initialProducts = [
   }
 ];
 
-// Inisialisasi file DB
+// Database awal
 function getDatabase() {
   if (!fs.existsSync(DB_FILE)) {
     const data = {
@@ -92,290 +115,313 @@ function getDatabase() {
       orders: [],
       messages: []
     };
-    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+
+    saveDatabase(data);
     return data;
   }
+
   try {
     const content = fs.readFileSync(DB_FILE, 'utf-8');
-    return JSON.parse(content);
-  } catch (e) {
-    console.error("Gagal membaca db, generate ulang:", e);
-    return { products: initialProducts, orders: [], messages: [] };
+    const data = JSON.parse(content);
+
+    if (!Array.isArray(data.products)) data.products = initialProducts;
+    if (!Array.isArray(data.orders)) data.orders = [];
+    if (!Array.isArray(data.messages)) data.messages = [];
+
+    return data;
+  } catch (error) {
+    console.error('Gagal membaca database:', error);
+
+    return {
+      storeInfo: {},
+      products: initialProducts,
+      orders: [],
+      messages: []
+    };
   }
 }
-
-// Inisialisasi DB saat start
-getDatabase();
 
 function saveDatabase(data) {
-  fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+  try {
+    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+    return true;
+  } catch (error) {
+    console.error('Gagal menyimpan database:', error);
+    return false;
+  }
 }
 
-// MIME types
-const mimeTypes = {
-  '.html': 'text/html',
-  '.css': 'text/css',
-  '.js': 'application/javascript',
-  '.json': 'application/json',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon'
-};
+// Pastikan database tersedia
+getDatabase();
 
-const server = http.createServer((req, res) => {
-  // CORS & Header helper
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+// API: Informasi toko
+app.get('/api/info', (req, res) => {
+  const db = getDatabase();
+  res.json(db.storeInfo);
+});
 
-  if (req.method === 'OPTIONS') {
-    res.writeHead(204);
-    res.end();
-    return;
+// API: Daftar produk dan filter
+app.get('/api/products', (req, res) => {
+  const db = getDatabase();
+  let list = db.products;
+
+  const brand = req.query.brand;
+  const q = req.query.q;
+  const category = req.query.category;
+
+  if (brand && brand !== 'All') {
+    list = list.filter(p =>
+      p.brand.toLowerCase() === brand.toLowerCase()
+    );
   }
 
-  const parsedUrl = url.parse(req.url, true);
-  const pathname = parsedUrl.pathname;
-
-  // API Endpoints
-  if (pathname.startsWith('/api/')) {
-    // 1. Get Store Info
-    if (pathname === '/api/info' && req.method === 'GET') {
-      const db = getDatabase();
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify(db.storeInfo));
-      return;
-    }
-
-    // 2. Get Products (Filter by brand, search, category)
-    if (pathname === '/api/products' && req.method === 'GET') {
-      const db = getDatabase();
-      let list = db.products;
-
-      const brand = parsedUrl.query.brand;
-      const q = parsedUrl.query.q;
-      const category = parsedUrl.query.category;
-
-      if (brand && brand !== 'All') {
-        list = list.filter(p => p.brand.toLowerCase() === brand.toLowerCase());
-      }
-      if (category && category !== 'All') {
-        list = list.filter(p => p.category.toLowerCase() === category.toLowerCase());
-      }
-      if (q) {
-        const queryLower = q.toLowerCase();
-        list = list.filter(p =>
-          p.title.toLowerCase().includes(queryLower) ||
-          p.brand.toLowerCase().includes(queryLower) ||
-          p.description.toLowerCase().includes(queryLower)
-        );
-      }
-
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify(list));
-      return;
-    }
-
-    // 3. Get single product detail
-    if (pathname.match(/^\/api\/products\/(\d+)$/) && req.method === 'GET') {
-      const id = parseInt(pathname.split('/')[3], 10);
-      const db = getDatabase();
-      const product = db.products.find(p => p.id === id);
-      if (product) {
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify(product));
-      } else {
-        res.writeHead(404, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Produk tidak ditemukan' }));
-      }
-      return;
-    }
-
-    // 4. Create new Product (Admin feature)
-    if (pathname === '/api/products' && req.method === 'POST') {
-      let body = '';
-      req.on('data', chunk => { body += chunk; });
-      req.on('end', () => {
-        try {
-          const item = JSON.parse(body);
-          const db = getDatabase();
-          item.id = Date.now();
-          item.stock = parseInt(item.stock) || 1;
-          item.price = parseInt(item.price) || 0;
-          db.products.unshift(item);
-          saveDatabase(db);
-
-          res.writeHead(201, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: true, product: item }));
-        } catch (e) {
-          res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Invalid JSON payload' }));
-        }
-      });
-      return;
-    }
-
-    // 5. Delete Product (Admin)
-    if (pathname.match(/^\/api\/products\/(\d+)$/) && req.method === 'DELETE') {
-      const id = parseInt(pathname.split('/')[3], 10);
-      const db = getDatabase();
-      const initialLength = db.products.length;
-      db.products = db.products.filter(p => p.id !== id);
-      if (db.products.length < initialLength) {
-        saveDatabase(db);
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: true, message: 'Produk berhasil dihapus' }));
-      } else {
-        res.writeHead(404, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Produk tidak ditemukan' }));
-      }
-      return;
-    }
-
-    // 6. Checkout Order
-    if (pathname === '/api/orders' && req.method === 'POST') {
-      let body = '';
-      req.on('data', chunk => { body += chunk; });
-      req.on('end', () => {
-        try {
-          const order = JSON.parse(body);
-          const db = getDatabase();
-          order.id = 'ORD-' + Date.now();
-          order.date = new Date().toISOString();
-          order.status = 'Pending Confirmation';
-
-          // Kurangi stok jika produk thrift (1-of-1)
-          if (Array.isArray(order.items)) {
-            order.items.forEach(orderItem => {
-              const p = db.products.find(prod => prod.id === orderItem.id);
-              if (p) {
-                p.stock = Math.max(0, p.stock - (orderItem.qty || 1));
-              }
-            });
-          }
-
-          db.orders.unshift(order);
-          saveDatabase(db);
-
-          res.writeHead(201, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: true, orderId: order.id, order }));
-        } catch (e) {
-          res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Data pesanan salah' }));
-        }
-      });
-      return;
-    }
-
-    // 7. Get Orders list (Admin)
-    if (pathname === '/api/orders' && req.method === 'GET') {
-      const db = getDatabase();
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify(db.orders || []));
-      return;
-    }
-
-    // 8. Live Chat Admin (GET & POST)
-    if (pathname === '/api/chat' && req.method === 'GET') {
-      const db = getDatabase();
-      const sessionId = parsedUrl.query.sessionId;
-      let msgs = db.messages || [];
-      if (sessionId) {
-        msgs = msgs.filter(m => m.sessionId === sessionId);
-      }
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify(msgs));
-      return;
-    }
-
-    if (pathname === '/api/chat' && req.method === 'POST') {
-      let body = '';
-      req.on('data', chunk => { body += chunk; });
-      req.on('end', () => {
-        try {
-          const payload = JSON.parse(body);
-          if (!payload.text || !payload.text.trim()) {
-            res.writeHead(400, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ error: 'Pesan tidak boleh kosong' }));
-            return;
-          }
-          const db = getDatabase();
-          if (!Array.isArray(db.messages)) db.messages = [];
-          const msg = {
-            id: Date.now() + Math.floor(Math.random() * 1000),
-            sessionId: payload.sessionId || 'guest-default',
-            sender: payload.sender === 'admin' ? 'admin' : 'buyer',
-            senderName: (payload.senderName || 'Pembeli').trim(),
-            text: payload.text.trim(),
-            date: new Date().toISOString()
-          };
-          db.messages.push(msg);
-          saveDatabase(db);
-          res.writeHead(201, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: true, data: msg }));
-        } catch (e) {
-          res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Format chat salah' }));
-        }
-      });
-      return;
-    }
-
-    // 9. Contact message
-    if (pathname === '/api/contact' && req.method === 'POST') {
-      let body = '';
-      req.on('data', chunk => { body += chunk; });
-      req.on('end', () => {
-        try {
-          const msg = JSON.parse(body);
-          const db = getDatabase();
-          msg.id = Date.now();
-          msg.date = new Date().toISOString();
-          db.messages.push(msg);
-          saveDatabase(db);
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: true, message: 'Pesan terkirim!' }));
-        } catch (e) {
-          res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Format salah' }));
-        }
-      });
-      return;
-    }
-
-    // Fallback untuk API endpoint yang tidak dikenal
-    res.writeHead(404, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ error: 'API endpoint tidak ditemukan' }));
-    return;
+  if (category && category !== 'All') {
+    list = list.filter(p =>
+      p.category.toLowerCase() === category.toLowerCase()
+    );
   }
 
-  // Static File Serving (Frontend)
-  let safePath = path.normalize(pathname).replace(/^(\.\.[\/\\])+/, '');
-  if (safePath === '/' || safePath === '\\') safePath = '/index.html';
-  const filePath = path.join(PUBLIC_DIR, safePath);
+  if (q) {
+    const query = q.toLowerCase();
 
-  fs.stat(filePath, (err, stats) => {
-    if (err || !stats.isFile()) {
-      // Fallback 404
-      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end('<h1>404 Not Found - Navy Thrift Store</h1>');
-      return;
-    }
+    list = list.filter(p =>
+      p.title.toLowerCase().includes(query) ||
+      p.brand.toLowerCase().includes(query) ||
+      p.description.toLowerCase().includes(query)
+    );
+  }
 
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = mimeTypes[ext] || 'application/octet-stream';
+  res.json(list);
+});
 
-    res.writeHead(200, { 'Content-Type': contentType });
-    fs.createReadStream(filePath).pipe(res);
+// API: Detail produk
+app.get('/api/products/:id', (req, res) => {
+  const db = getDatabase();
+  const id = Number(req.params.id);
+
+  const product = db.products.find(p => p.id === id);
+
+  if (!product) {
+    return res.status(404).json({
+      error: 'Produk tidak ditemukan'
+    });
+  }
+
+  res.json(product);
+});
+
+// API: Tambah produk
+app.post('/api/products', (req, res) => {
+  const db = getDatabase();
+  const item = req.body;
+
+  if (!item.title || !item.brand) {
+    return res.status(400).json({
+      error: 'Nama dan brand produk wajib diisi'
+    });
+  }
+
+  item.id = Date.now();
+  item.stock = parseInt(item.stock, 10) || 1;
+  item.price = parseInt(item.price, 10) || 0;
+
+  db.products.unshift(item);
+
+  if (!saveDatabase(db)) {
+    return res.status(500).json({
+      error: 'Gagal menyimpan produk'
+    });
+  }
+
+  res.status(201).json({
+    success: true,
+    product: item
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`=======================================================`);
-  console.log(`SECOND THRIFT JACKET STORE - FULLSTACK SERVER RUNNING!`);
-  console.log(`Akses Website: http://localhost:${PORT}`);
-  console.log(`Database Local: ${DB_FILE}`);
-  console.log(`=======================================================`);
+// API: Hapus produk
+app.delete('/api/products/:id', (req, res) => {
+  const db = getDatabase();
+  const id = Number(req.params.id);
+
+  const initialLength = db.products.length;
+
+  db.products = db.products.filter(p => p.id !== id);
+
+  if (db.products.length === initialLength) {
+    return res.status(404).json({
+      error: 'Produk tidak ditemukan'
+    });
+  }
+
+  if (!saveDatabase(db)) {
+    return res.status(500).json({
+      error: 'Gagal menghapus produk'
+    });
+  }
+
+  res.json({
+    success: true,
+    message: 'Produk berhasil dihapus'
+  });
 });
+
+// API: Checkout pesanan
+app.post('/api/orders', (req, res) => {
+  const db = getDatabase();
+  const order = req.body;
+
+  if (!Array.isArray(order.items) || order.items.length === 0) {
+    return res.status(400).json({
+      error: 'Keranjang pesanan kosong'
+    });
+  }
+
+  order.id = 'ORD-' + Date.now();
+  order.date = new Date().toISOString();
+  order.status = 'Pending Confirmation';
+
+  order.items.forEach(orderItem => {
+    const product = db.products.find(p => p.id === orderItem.id);
+
+    if (product) {
+      product.stock = Math.max(
+        0,
+        product.stock - (Number(orderItem.qty) || 1)
+      );
+    }
+  });
+
+  db.orders.unshift(order);
+
+  if (!saveDatabase(db)) {
+    return res.status(500).json({
+      error: 'Gagal menyimpan pesanan'
+    });
+  }
+
+  res.status(201).json({
+    success: true,
+    orderId: order.id,
+    order
+  });
+});
+
+// API: Daftar pesanan admin
+app.get('/api/orders', (req, res) => {
+  const db = getDatabase();
+  res.json(db.orders || []);
+});
+
+// API: Ambil pesan chat
+app.get('/api/chat', (req, res) => {
+  const db = getDatabase();
+  const sessionId = req.query.sessionId;
+
+  let messages = db.messages || [];
+
+  if (sessionId) {
+    messages = messages.filter(m => m.sessionId === sessionId);
+  }
+
+  res.json(messages);
+});
+
+// API: Kirim pesan chat
+app.post('/api/chat', (req, res) => {
+  const db = getDatabase();
+  const payload = req.body;
+
+  if (!payload.text || !payload.text.trim()) {
+    return res.status(400).json({
+      error: 'Pesan tidak boleh kosong'
+    });
+  }
+
+  const message = {
+    id: Date.now(),
+    sessionId: payload.sessionId || 'guest-default',
+    sender: payload.sender === 'admin' ? 'admin' : 'buyer',
+    senderName: (payload.senderName || 'Pembeli').trim(),
+    text: payload.text.trim(),
+    date: new Date().toISOString()
+  };
+
+  db.messages.push(message);
+
+  if (!saveDatabase(db)) {
+    return res.status(500).json({
+      error: 'Gagal menyimpan pesan'
+    });
+  }
+
+  res.status(201).json({
+    success: true,
+    data: message
+  });
+});
+
+// API: Pesan kontak
+app.post('/api/contact', (req, res) => {
+  const db = getDatabase();
+  const message = req.body;
+
+  message.id = Date.now();
+  message.date = new Date().toISOString();
+
+  db.messages.push(message);
+
+  if (!saveDatabase(db)) {
+    return res.status(500).json({
+      error: 'Gagal menyimpan pesan'
+    });
+  }
+
+  res.json({
+    success: true,
+    message: 'Pesan terkirim!'
+  });
+});
+
+// File gambar, CSS, JS, dan HTML
+app.use(express.static(PUBLIC_DIR));
+
+// Halaman utama
+app.get('/', (req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+});
+
+// API yang tidak ditemukan
+app.use('/api', (req, res) => {
+  res.status(404).json({
+    error: 'API endpoint tidak ditemukan'
+  });
+});
+
+// Halaman tidak ditemukan
+app.use((req, res) => {
+  res.status(404).send('404 - Halaman tidak ditemukan');
+});
+
+// Error handler
+app.use((error, req, res, next) => {
+  console.error(error);
+
+  res.status(500).json({
+    error: 'Terjadi kesalahan pada server'
+  });
+});
+
+// Untuk penggunaan lokal
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log('========================================');
+    console.log('SECOND THRIFT SERVER BERJALAN!');
+    console.log(`Website: http://localhost:${PORT}`);
+    console.log(`Database: ${DB_FILE}`);
+    console.log('========================================');
+  });
+}
+
+// Untuk Vercel
+module.exports = app;
