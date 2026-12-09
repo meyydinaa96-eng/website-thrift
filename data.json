@@ -1,0 +1,236 @@
+{
+  "storeInfo": {
+    "name": "SECOND THRIFT",
+    "tagline": "Curated Vintage & Preloved Jackets (Adidas, TNF, Nike)",
+    "whatsapp": "6282143195994",
+    "instagram": "secondthrift.id",
+    "address": "Lawang, Malang, Jawa Timur (Bisa COD / Ketemuan Langsung)",
+    "guarantee": "100% Original Guarantee & Clean Washed"
+  },
+  "products": [
+    {
+      "id": 1,
+      "title": "Adidas Originals Firebird Tracktop Navy Garis Putih",
+      "brand": "Adidas",
+      "price": 320000,
+      "size": "M",
+      "condition": "9.5/10 (Like New, tag mulus)",
+      "description": "Model Tracktop klasik Adidas Firebird warna navy pekat dengan garis 3-stripes putih dan logo Trefoil putih bordir tebal. Size M fit rapi, karet lengan & pinggang kencang.",
+      "category": "Tracktop",
+      "tag": "Best Seller",
+      "image": "/images/adidas-tracktop-navy.jpg",
+      "stock": 0
+    },
+    {
+      "id": 2,
+      "title": "The North Face Nuptse 700 Puffer Hitam",
+      "brand": "TNF",
+      "price": 890000,
+      "size": "XL",
+      "condition": "9.0/10 (Bulang sangat montok)",
+      "description": "Model Jaket Puffer bulu angsa The North Face Nuptse 700 warna hitam pekat dengan bordir logo TNF putih rapi. Size XL nyaman & super hangat buat outdoor maupun riding.",
+      "category": "Puffer",
+      "tag": "Rare Item",
+      "image": "/images/tnf-black.jpg",
+      "stock": 0
+    },
+    {
+      "id": 3,
+      "title": "Nike Windrunner Hoodie Hitam",
+      "brand": "Nike",
+      "price": 285000,
+      "size": "L",
+      "condition": "9.2/10 (No minus, no hole)",
+      "description": "Model Windbreaker Hoodie Nike Windrunner warna hitam pekat dengan garis V-chevron putih ikonik dan logo Swoosh putih. Size L, bahan parasut ringan & furing jaring adem.",
+      "category": "Windbreaker",
+      "tag": "Vintage",
+      "image": "/images/nike-windrunner-black.jpg",
+      "stock": 0
+    },
+    {
+      "id": 4,
+      "title": "The North Face Mountain Light DryVent Parka Hitam",
+      "brand": "TNF",
+      "price": 550000,
+      "size": "XL",
+      "condition": "9.3/10 (Waterproof aman, seam seal rapat)",
+      "description": "Model Jaket Gunung Parka TNF teknologi DryVent warna full hitam dengan logo bordir putih & tulisan DryVent di lengan. Size XL, tahan air & angin, hoodie paten.",
+      "category": "Outdoor",
+      "tag": "Outdoor Ready",
+      "image": "/images/tnf-mountain-black.jpg",
+      "stock": 0
+    },
+    {
+      "id": 5,
+      "title": "Nike ACG Half-Zip Fleece Pullover Navy",
+      "brand": "Nike",
+      "price": 375000,
+      "size": "L",
+      "condition": "9.4/10 (Bahan fleece lembut no bulu mati)",
+      "description": "Model Pullover Fleece Half-Zip Nike All Conditions Gear (ACG) warna navy solid, panel bahu hitam, resleting & logo segitiga ACG putih. Size L hangat & premium.",
+      "category": "Fleece",
+      "tag": "Rare Item",
+      "image": "/images/nike-acg.jpg",
+      "stock": 1
+    }
+  ],
+  "orders": [
+    {
+      "customer": {
+        "name": "dea",
+        "phone": "09234278282818",
+        "address": "jln ndorowati",
+        "payment": "Kirim Ekspedisi + QRIS / E-Wallet (GoPay, OVO, Dana)"
+      },
+      "items": [
+        {
+          "id": 3,
+          "title": "Nike Windrunner Hoodie Hitam",
+          "brand": "Nike",
+          "price": 285000,
+          "size": "L",
+          "image": "/images/nike-windrunner-black.jpg",
+          "qty": 1
+        }
+      ],
+      "total": 285000,
+      "id": "ORD-1796376411494",
+      "date": "2026-12-04T09:26:51.494Z",
+      "status": "Pending Confirmation"
+    },
+    {
+      "customer": {
+        "name": "dimas",
+        "phone": "09234278282818",
+        "address": "jln sidomuncul",
+        "payment": "Kirim Ekspedisi + Transfer Bank (BCA / Mandiri)"
+      },
+      "items": [
+        {
+          "id": 4,
+          "title": "The North Face Mountain Light DryVent Parka Hitam",
+          "brand": "TNF",
+          "price": 550000,
+          "size": "XL",
+          "image": "/images/tnf-mountain-black.jpg",
+          "qty": 1
+        }
+      ],
+      "total": 550000,
+      "id": "ORD-1796376352670",
+      "date": "2026-12-04T09:25:52.670Z",
+      "status": "Pending Confirmation"
+    },
+    {
+      "customer": {
+        "name": "latep",
+        "phone": "089516090578",
+        "address": "jln ndorowatik",
+        "payment": "Kirim Ekspedisi + QRIS / E-Wallet (GoPay, OVO, Dana)"
+      },
+      "items": [
+        {
+          "id": 2,
+          "title": "The North Face Nuptse 700 Puffer Hitam",
+          "brand": "TNF",
+          "price": 890000,
+          "size": "XL",
+          "image": "/images/tnf-black.jpg",
+          "qty": 1
+        }
+      ],
+      "total": 890000,
+      "id": "ORD-1796375850856",
+      "date": "2026-12-04T09:17:30.856Z",
+      "status": "Pending Confirmation"
+    },
+    {
+      "customer": {
+        "name": "latep",
+        "phone": "089516090578",
+        "address": "jln ndorowatik",
+        "payment": "Kirim Ekspedisi + QRIS / E-Wallet (GoPay, OVO, Dana)"
+      },
+      "items": [
+        {
+          "id": 1,
+          "title": "Adidas Originals Firebird Tracktop Navy Garis Putih",
+          "brand": "Adidas",
+          "price": 320000,
+          "size": "M",
+          "image": "/images/adidas-tracktop-navy.jpg",
+          "qty": 1
+        }
+      ],
+      "total": 320000,
+      "id": "ORD-1796375628913",
+      "date": "2026-12-04T09:13:48.913Z",
+      "status": "Pending Confirmation"
+    },
+    {
+      "customer": {
+        "name": "dea",
+        "phone": "089516090578",
+        "address": "jln wanakrejak suwiss",
+        "payment": "COD / Cash on Delivery"
+      },
+      "items": [
+        {
+          "id": 2,
+          "title": "The North Face Nuptse 700 Puffer Hitam",
+          "brand": "TNF",
+          "price": 890000,
+          "size": "XL",
+          "image": "/images/tnf-black.jpg",
+          "qty": 1
+        }
+      ],
+      "total": 890000,
+      "id": "ORD-1796005345899",
+      "date": "2026-11-30T02:22:25.899Z",
+      "status": "Pending Confirmation"
+    }
+  ],
+  "messages": [
+    {
+      "id": 1796375354507,
+      "sessionId": "CHAT-1796372277591-603",
+      "sender": "buyer",
+      "senderName": "mey",
+      "text": "Halo min, stok jaket ini masih ready?",
+      "date": "2026-12-04T09:09:13.727Z"
+    },
+    {
+      "id": 1796375362485,
+      "sessionId": "CHAT-1796372277591-603",
+      "sender": "buyer",
+      "senderName": "mey",
+      "text": "Min bisa COD area Lawang - Malang?",
+      "date": "2026-12-04T09:09:22.463Z"
+    },
+    {
+      "id": 1796375379142,
+      "sessionId": "CHAT-1796372277591-603",
+      "sender": "admin",
+      "senderName": "Admin SECOND THRIFT",
+      "text": "bisa kak",
+      "date": "2026-12-04T09:09:38.687Z"
+    },
+    {
+      "id": 1796375536557,
+      "sessionId": "CHAT-1796372277591-603",
+      "sender": "buyer",
+      "senderName": "mey",
+      "text": "Min bisa COD area Lawang - Malang?",
+      "date": "2026-12-04T09:12:15.662Z"
+    },
+    {
+      "id": 1796375547337,
+      "sessionId": "CHAT-1796372277591-603",
+      "sender": "admin",
+      "senderName": "Admin SECOND THRIFT",
+      "text": "aoiha",
+      "date": "2026-12-04T09:12:26.862Z"
+    }
+  ]
+}

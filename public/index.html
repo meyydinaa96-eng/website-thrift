@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SECOND THRIFT | Curated Vintage Jackets (Adidas, TNF, Nike)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- TOP BAR NOTIFICATION -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>🔥 <strong>DROP VINTAGE TERBARU:</strong> Jaket Original Adidas, The North Face & Nike pilihan! 100% Cuci
+        Wangi & Siap Pakai.</span>
+      <div class="topbar-right">
+        <span><i class="fa-solid fa-handshake"></i> Bisa COD / Ketemuan (Area Lawang - Malang)</span>
+        <span><i class="fa-solid fa-truck-fast"></i> Pengiriman Se-Indonesia</span>
+        <span><i class="fa-solid fa-shield-halved"></i> Garansi Original</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <span class="logo-badge"><i class="fa-solid fa-vest-patches"></i></span>
+        <div class="logo-text">
+          <span class="brand-title">SECOND<span>THRIFT</span></span>
+          <span class="brand-sub">JACKET ARCHIVE</span>
+        </div>
+      </a>
+
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Cari jaket: Windrunner, Nuptse, Firebird...">
+      </div>
+
+      <nav class="nav-links">
+        <a href="#koleksi" class="nav-item">Koleksi</a>
+        <a href="#brands" class="nav-item">Brand</a>
+        <a href="#about" class="nav-item">Kenapa Kami?</a>
+        <button id="adminBtn" class="btn-secondary-outline"><i class="fa-solid fa-box-archive"></i> Admin Mode</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn" title="Lihat Keranjang">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-backdrop"></div>
+    <div class="container hero-content">
+      <div class="hero-left">
+        <div class="pill-badge"><i class="fa-solid fa-sparkles"></i> 1-of-1 Preloved & Vintage Jackets</div>
+        <h1>BURUAN SIKAT JAKET THRIFT <span>IKONIK & LANGKA</span></h1>
+        <p>Kurasi jaket pilihan premium: <strong>Adidas</strong> Tracktop Navy Garis Putih (Size M), <strong>Nike</strong> ACG Navy &amp; Windrunner Hitam (Size L), serta <strong>The North Face (TNF)</strong> Nuptse &amp; Mountain Light Hitam (Size XL).</p>
+
+        <div class="hero-cta-group">
+          <a href="#koleksi" class="btn-primary"><i class="fa-solid fa-compass"></i> Jelajahi Koleksi</a>
+          <button type="button" onclick="openChatWidget()" class="btn-whatsapp">
+            <i class="fa-solid fa-comments"></i> Chat Admin
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3 id="statTotalProducts">5+</h3>
+            <p>Jaket Tersedia</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Laundry & Steam</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <h3>1-of-1</h3>
+            <p>Eksklusif (No Kembar)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card-featured">
+          <div class="featured-badge">HIGHLIGHT MINGGU INI</div>
+          <img src="/images/tnf-black.jpg" alt="TNF Nuptse 700 Hitam">
+          <div class="featured-meta">
+            <div class="tag-row">
+              <span class="badge-brand tnf">THE NORTH FACE</span>
+              <span class="badge-size">Size XL</span>
+            </div>
+            <h4>TNF Nuptse 700 Puffer Hitam</h4>
+            <div class="featured-price">
+              <span class="curr">Rp 890.000</span>
+              <span class="cond"><i class="fa-solid fa-check"></i> 9.0/10 Bulang Montok</span>
+            </div>
+            <button class="btn-quick-buy" onclick="quickAddToCart(2)"><i class="fa-solid fa-cart-plus"></i> Amankan
+              Sekarang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND SELECTOR SECTION -->
+  <section class="section brands-section" id="brands">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="sub-heading">KATEGORI PILIHAN</span>
+        <h2>PILIH BRAND FAVORITMU</h2>
+        <p>Kami berfokus pada 3 raja jaket streetwear dan outdoor dunia</p>
+      </div>
+
+      <div class="brand-cards-grid">
+        <div class="brand-card" data-brand="Adidas">
+          <div class="brand-card-icon"><i class="fa-brands fa-adn"></i></div>
+          <div class="brand-card-info">
+            <h3>ADIDAS</h3>
+            <p>Tracktop vintage, Trefoil, 3-Stripes & Equipment 90s</p>
+          </div>
+          <span class="brand-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <div class="brand-card active" data-brand="TNF">
+          <div class="brand-card-icon"><i class="fa-solid fa-mountain"></i></div>
+          <div class="brand-card-info">
+            <h3>THE NORTH FACE</h3>
+            <p>Nuptse Puffer, Summit Series, Mountain DryVent & Gore-Tex</p>
+          </div>
+          <span class="brand-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <div class="brand-card" data-brand="Nike">
+          <div class="brand-card-icon"><i class="fa-solid fa-bolt"></i></div>
+          <div class="brand-card-info">
+            <h3>NIKE</h3>
+            <p>Windrunner legendaris, ACG Outdoor, Fleece & Big Swoosh</p>
+          </div>
+          <span class="brand-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CATALOG SECTION -->
+  <section class="section catalog-section" id="koleksi">
+    <div class="container">
+      <div class="catalog-header">
+        <div>
+          <span class="sub-heading">ETALASE THRIFT</span>
+          <h2>DAFTAR JAKET TERSEDIA</h2>
+          <p>Karena produk thrift adalah <strong>1-of-1</strong> (hanya ada 1 pcs per jaket), segera checkout sebelum
+            diserobot orang lain!</p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="catalog-filters">
+          <div class="filter-group">
+            <label>Brand:</label>
+            <div class="pill-filters" id="brandFilterContainer">
+              <button class="pill-btn active" data-brand="All">Semua</button>
+              <button class="pill-btn" data-brand="Adidas">Adidas</button>
+              <button class="pill-btn" data-brand="TNF">The North Face</button>
+              <button class="pill-btn" data-brand="Nike">Nike</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Sortir:</label>
+            <select id="sortBy" class="select-styled">
+              <option value="newest">Terbaru Masuk</option>
+              <option value="price-low">Harga: Rendah ke Tinggi</option>
+              <option value="price-high">Harga: Tinggi ke Rendah</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT GRID -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Rendered by JavaScript -->
+        <div class="loading-state">
+          <i class="fa-solid fa-spinner fa-spin"></i> Memuat koleksi jaket...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section why-us" id="about">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon"><i class="fa-solid fa-certificate"></i></div>
+          <h3>100% Original Brand</h3>
+          <p>Setiap jaket diperiksa keasliannya mulai dari tag, wash-tag, zipper YKK/Vislon, hingga kerapian bordir.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+          <h3>Deep Clean & Sanitized</h3>
+          <p>Semua jaket sudah di-laundry khusus, treatment steam uap panas, dan wangi siap langsung dipakai nongkrong.
+          </p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon"><i class="fa-solid fa-magnifying-glass-arrow-right"></i></div>
+          <h3>Transparansi Kondisi</h3>
+          <p>Kondisi dinilai objektif (9.0 - 9.8) dengan deskripsi minus yang jujur jika ada. No tipu-tipu foto.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon"><i class="fa-solid fa-handshake"></i></div>
+          <h3>Bisa COD / Ketemuan Langsung</h3>
+          <p>Tersedia layanan COD area Lawang, Malang & sekitarnya. Cek fisik & coba jaket sepuasnya di tempat!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-col brand-col">
+        <a href="#" class="logo footer-logo">
+          <span class="logo-badge"><i class="fa-solid fa-vest-patches"></i></span>
+          <div class="logo-text">
+            <span class="brand-title">SECOND<span>THRIFT</span></span>
+            <span class="brand-sub">JACKET ARCHIVE</span>
+          </div>
+        </a>
+        <p>Spesialis jaket vintage & preloved branded dunia. Solusi tampil keren dengan harga terjangkau dan tetap
+          otentik.</p>
+        <div class="social-links">
+          <a href="https://instagram.com/secondthrift.id" target="_blank" title="Instagram @secondthrift.id"><i
+              class="fa-brands fa-instagram"></i></a>
+          <a href="https://tiktok.com/@secondthrift.id" target="_blank" title="TikTok @secondthrift.id"><i
+              class="fa-brands fa-tiktok"></i></a>
+          <a href="https://wa.me/6282143195994" target="_blank" title="WhatsApp 0821-4319-5994"><i
+              class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>BRAND POPULER</h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="filterByBrand('Adidas')">Adidas Tracktop & EQT</a></li>
+          <li><a href="javascript:void(0)" onclick="filterByBrand('TNF')">The North Face Puffer & Parka</a></li>
+          <li><a href="javascript:void(0)" onclick="filterByBrand('Nike')">Nike Windrunner & ACG</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>INFO PENGIRIMAN & COD</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Basecamp: Lawang, Malang, Jawa Timur</p>
+        <p><i class="fa-solid fa-handshake"></i> <strong>COD Ketemuan:</strong> Area Lawang, Singosari, & Malang Kota
+        </p>
+        <p><i class="fa-solid fa-truck"></i> Ekspedisi Luar Kota: JNE, J&T, SiCepat, POS se-Indonesia</p>
+        <p><i class="fa-solid fa-clock"></i> Pengiriman: Setiap Hari (Packing Aman & Cepat)</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>HUBUNGI KAMI</h4>
+        <p>Ada jaket yang dicari atau butuh foto detail ekstra?</p>
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 6px;"><i class="fa-brands fa-instagram"></i>
+          Instagram: <strong>secondthrift.id</strong></p>
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 10px;"><i class="fa-brands fa-tiktok"></i> TikTok:
+          <strong>secondthrift.id</strong>
+        </p>
+        <a href="https://wa.me/6282143195994" target="_blank" class="btn-whatsapp-sm">
+          <i class="fa-brands fa-whatsapp"></i> 0821-4319-5994
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom text-center">
+      <div class="container">
+        <p>&copy; 2026 <strong>SECOND THRIFT</strong>. All rights reserved. Fullstack Preloved Platform.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL CART & CHECKOUT -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-bag-shopping"></i> Keranjang Belanja</h3>
+        <button class="modal-close" id="closeCartBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItemsList" class="cart-items-container">
+          <!-- Item list dynamically generated -->
+        </div>
+
+        <div class="cart-summary-box" id="cartSummary">
+          <div class="summary-line">
+            <span>Total Item:</span>
+            <span id="cartTotalItems">0 Jaket</span>
+          </div>
+          <div class="summary-line total-price-line">
+            <span>Total Bayar:</span>
+            <span id="cartTotalPrice">Rp 0</span>
+          </div>
+        </div>
+
+        <!-- FORM CHECKOUT -->
+        <form id="checkoutForm" class="checkout-form">
+          <h4><i class="fa-solid fa-user-check"></i> Data Pembeli (Pengiriman)</h4>
+          <div class="form-group">
+            <label>Nama Lengkap *</label>
+            <input type="text" id="custName" required placeholder="Contoh: Dimas Bagus">
+          </div>
+          <div class="form-group">
+            <label>No. WhatsApp / HP *</label>
+            <input type="tel" id="custPhone" required placeholder="081234567890">
+          </div>
+          <div class="form-group">
+            <label>Alamat Lengkap Pengiriman *</label>
+            <textarea id="custAddress" required rows="2"
+              placeholder="Jl. Raya Malang No. 12, Lawang, Malang, Jawa Timur"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Metode Pengambilan / Pengiriman *</label>
+            <select id="custPayment" class="select-styled">
+              <option value="COD / Ketemuan Langsung (Area Lawang - Malang)">🤝 COD / Ketemuan Langsung (Area Lawang -
+                Malang)</option>
+              <option value="Kirim Ekspedisi + Transfer Bank (BCA / Mandiri)">📦 Kirim Ekspedisi + Transfer Bank (BCA /
+                Mandiri)</option>
+              <option value="Kirim Ekspedisi + QRIS / E-Wallet (GoPay, OVO, Dana)">📦 Kirim Ekspedisi + QRIS / E-Wallet
+                (GoPay, OVO, Dana)</option>
+            </select>
+            <small class="helper-text" id="codHelper">Untuk opsi COD, detail titik lokasi & waktu janjian bisa langsung
+              dikonfirmasi lewat Chat Admin di website.</small>
+          </div>
+          <button type="submit" class="btn-checkout-submit">
+            <i class="fa-solid fa-circle-check"></i> Checkout Sekarang
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI PESANAN BERHASIL -->
+  <div class="modal-backdrop" id="orderSuccessModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-circle-check" style="color:#10b981;"></i> Pesanan Berhasil!</h3>
+        <button class="modal-close" id="closeSuccessBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="orderSuccessContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <span class="detail-brand-badge" id="modalBrand">BRAND</span>
+        <button class="modal-close" id="closeProductBtn">&times;</button>
+      </div>
+      <div class="modal-body detail-modal-body" id="modalProductContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN (TAMBAH & KELOLA JAKET) -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-sliders"></i> Panel Kelola Jaket & Pesanan</h3>
+        <button class="modal-close" id="closeAdminBtn">&times;</button>
+      </div>
+      <div class="modal-body admin-modal-body">
+        <div class="admin-tabs">
+          <button class="tab-btn active" onclick="switchAdminTab('addProduct', this)"><i class="fa-solid fa-plus-circle"></i>
+            Tambah Jaket Baru</button>
+          <button class="tab-btn" onclick="switchAdminTab('orderList', this)"><i class="fa-solid fa-receipt"></i> Daftar
+            Pesanan Masuk</button>
+          <button class="tab-btn" onclick="switchAdminTab('chatList', this)"><i class="fa-solid fa-comments"></i> Chat
+            Pembeli</button>
+        </div>
+
+        <div id="tabAddProduct" class="admin-tab-content active">
+          <form id="newProductForm" class="admin-form">
+            <div class="form-row">
+              <div class="form-group flex-2">
+                <label>Nama / Judul Jaket *</label>
+                <input type="text" id="adminTitle" placeholder="Misal: Adidas Vintage Firebird Navy" required>
+              </div>
+              <div class="form-group flex-1">
+                <label>Brand *</label>
+                <select id="adminBrand" class="select-styled" required>
+                  <option value="Adidas">Adidas</option>
+                  <option value="TNF">The North Face (TNF)</option>
+                  <option value="Nike">Nike</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Harga (Rp) *</label>
+                <input type="number" id="adminPrice" placeholder="350000" required>
+              </div>
+              <div class="form-group flex-1">
+                <label>Ukuran / Size *</label>
+                <input type="text" id="adminSize" placeholder="L (P: 68 x L: 58)" required>
+              </div>
+              <div class="form-group flex-1">
+                <label>Kategori</label>
+                <select id="adminCategory" class="select-styled">
+                  <option value="Tracktop">Tracktop</option>
+                  <option value="Puffer">Puffer</option>
+                  <option value="Windbreaker">Windbreaker</option>
+                  <option value="Outdoor">Outdoor / Parka</option>
+                  <option value="Fleece">Fleece</option>
+                  <option value="Bomber">Bomber</option>
+                  <option value="Coach Jacket">Coach Jacket</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-2">
+                <label>Kondisi & Minus (Jujur) *</label>
+                <input type="text" id="adminCondition" placeholder="9.5/10 (Mulus, karet kencang, no hole)" required>
+              </div>
+              <div class="form-group flex-1">
+                <label>Badge / Label Tag</label>
+                <input type="text" id="adminTag" placeholder="Rare Item / Best Seller">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>URL Gambar Foto Jaket (Unsplash / Link Gambar) *</label>
+              <input type="url" id="adminImage" placeholder="https://images.unsplash.com/photo-..." required>
+              <small class="helper-text">Bisa gunakan link gambar online atau unplash.</small>
+            </div>
+
+            <div class="form-group">
+              <label>Deskripsi Detail</label>
+              <textarea id="adminDesc" rows="3"
+                placeholder="Jelaskan detail bahan, furing, saku, resleting dan keunggulan jaket..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary full-width">
+              <i class="fa-solid fa-floppy-disk"></i> Simpan & Pajang Jaket di Web
+            </button>
+          </form>
+        </div>
+
+        <div id="tabOrderList" class="admin-tab-content">
+          <div id="ordersContainer">
+            <p class="loading-state">Memuat data pesanan...</p>
+          </div>
+        </div>
+
+        <div id="tabChatList" class="admin-tab-content">
+          <div id="adminChatContainer">
+            <p class="loading-state">Memuat pesan pembeli...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING LIVE CHAT ADMIN WIDGET -->
+  <button class="chat-fab" id="chatFabBtn" onclick="toggleChatWidget()" title="Chat Admin SECOND THRIFT">
+    <i class="fa-solid fa-comments"></i>
+    <span>Chat Admin</span>
+    <span class="chat-online-dot"></span>
+  </button>
+
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-widget-header">
+      <div class="chat-header-info">
+        <span class="chat-avatar"><i class="fa-solid fa-headset"></i></span>
+        <div>
+          <h4>Admin SECOND THRIFT</h4>
+          <small><span class="status-dot"></span> Online • Fast Respon</small>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <a href="https://wa.me/6282143195994?text=Halo%20Admin%20SECOND%20THRIFT,%20mau%20tanya%20stok%20jaket"
+          target="_blank" class="chat-wa-link" title="Buka di WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i> WA
+        </a>
+        <button class="chat-close-btn" onclick="closeChatWidget()" title="Tutup">&times;</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessagesList">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <div class="chat-quick-replies">
+      <button type="button" onclick="sendQuickChat('Halo min, stok jaket ini masih ready?')">Tanya stok</button>
+      <button type="button" onclick="sendQuickChat('Min bisa COD area Lawang - Malang?')">Bisa COD?</button>
+      <button type="button" onclick="sendQuickChat('Boleh minta detail ukuran P x L nya min?')">Detail ukuran</button>
+    </div>
+
+    <form class="chat-input-form" id="chatForm">
+      <input type="text" id="chatSenderName" class="chat-name-input" placeholder="Nama kamu..." required>
+      <div class="chat-send-row">
+        <input type="text" id="chatMessageInput" placeholder="Tulis pesan ke admin..." required autocomplete="off">
+        <button type="submit" title="Kirim Pesan"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
